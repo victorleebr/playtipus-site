@@ -300,7 +300,7 @@ header,main,footer{position:relative;z-index:1}
   transition:transform .1s steps(2),box-shadow .1s steps(2)}
 .mode:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--shadow)}
 .mode .shot{position:relative;background:var(--ink);border-right:var(--edge) solid var(--line);overflow:hidden;min-height:132px}
-.mode .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mode .shot video,.mode .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mode .txt{padding:12px 14px 14px;display:grid;gap:6px;align-content:start}
 .mode .top{display:flex;align-items:center;gap:10px}
 .mode .ico{flex:none;width:36px;height:36px;display:grid;place-items:center;background:var(--rc);color:var(--ink);border:2px solid var(--line)}
@@ -313,7 +313,7 @@ header,main,footer{position:relative;z-index:1}
 .burrow::after{content:"";position:absolute;right:8%;bottom:30%;width:34%;aspect-ratio:1.5;border-radius:50% 50% 0 0;background:var(--ink)}
 .soon{position:absolute;left:8px;top:8px;font:700 .68rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;background:var(--ink);color:var(--gold);border:1px solid var(--gold)}
 @media (min-width:900px){
-  .modes{grid-template-columns:repeat(3,1fr);gap:24px}
+  .modes{grid-template-columns:repeat(2,1fr);gap:24px}
   .mode{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .mode .shot{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:var(--edge) solid var(--line)}
   .mode .txt{padding:16px 18px 20px;gap:10px}
@@ -371,6 +371,10 @@ header,main,footer{position:relative;z-index:1}
 .signup input[type=email]:focus{outline:3px solid var(--link);outline-offset:2px}
 .signup .btn{flex:0 0 auto}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.logs .one{grid-column:1;color:var(--muted);font-size:.98rem;line-height:1.4}
+.duo{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:900px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}}
+.frame .cap{display:block;padding:8px 10px;background:var(--surface);color:var(--text);font:600 .9rem/1.35 var(--body);border-top:var(--edge) solid var(--ink)}
 .logs .next{display:grid;gap:2px;padding:16px 4px;color:var(--muted);border-bottom:var(--edge) solid var(--line)}
 .weird{margin:22px auto 0;max-width:46ch;font-weight:600}
 .foot{padding:28px 0 56px;font-size:.9rem;color:var(--muted)}
@@ -392,6 +396,7 @@ header,main,footer{position:relative;z-index:1}
       <li><a href="#breeding">Breeding</a></li>
       <li><a href="#fights">Card Fights</a></li>
       <li><a href="#taskbar">Taskbar</a></li>
+      <li><a href="#village">Village</a></li>
       <li><a href="#modes">Modes</a></li>
       <li><a href="#devlog">Devlog</a></li>
     </ul>
@@ -520,11 +525,11 @@ header,main,footer{position:relative;z-index:1}
           <p class="lede muted">Six parts, six cards: four skill cards, the Basic and the Ultimate. The draw pile shuffles two copies of each skill card; the Basic is always in reach, and the Ultimate waits for its meter.</p>
           
         </div>
-        <!-- SWAP: captured offscreen from the game (branch run105, 2026-11-22). Replace media/game_fight.mp4 (1280 x 690) when the fight UI is final. -->
+        <!-- SWAP: captured offscreen from the game (main, Run 145, 2026-12-03: a whole turn, orbs landing, the new hit effects). Replace media/fight_turn.mp4 (960 x 518) when the fight UI is final. -->
         <div class="frame uz">
           <span class="ph">Work in progress</span>
-          <video data-auto src="media/game_fight.mp4" poster="media/game_fight.jpg" width="1280" height="690"
-                 muted loop playsinline preload="none" aria-label="A card fight in the Colosseum: a card is played from the tray and two pets trade blows"></video>
+          <video data-auto src="media/fight_turn.mp4" poster="media/fight_turn.jpg" width="960" height="518"
+                 muted loop playsinline preload="none" aria-label="One whole turn of a card fight: cards are picked, energy orbs sink into them, and two pets trade blows"></video>
         </div>
       </div>
     </div>
@@ -540,13 +545,18 @@ header,main,footer{position:relative;z-index:1}
           <h2 id="h-taskbar">It Lives on Your Taskbar</h2>
           <p class="lede">Playtipus is not another window to mind. It sits on top of the real Windows taskbar, a thin strip of farm and road, while you get on with your day.</p>
           <p class="lede muted">Search for something, answer a mail, write your code. Your pets keep walking underneath, past your open apps and your clock.</p>
+          <p class="lede muted">When you want to look, the strip opens into a little village. When you need to focus, it slides down into a thin Work strip that stays out of the way.</p>
         </div>
-        <!-- The old site's recording with the Google search open ("why platypus..." and its dropdown):
-             playtipus_website_assets_update_2026-10-20/expedition_gif_taskbar_2.gif, the middle 800 px, full height.
-             SWAP after the taskbar-mode merge: replace media/taskbar_google_search.mp4 (800 x 584) and its poster. -->
+        <!-- SWAP: the village strip (branch run118, Run 145 capture, not in the released game yet): Village mode, then the
+             slide to Work mode. Replace media/taskbar_village.mp4 and media/village_to_work.mp4 (960 x 120 each).
+             The old Google-search recording is kept in media/taskbar_google_search.mp4 (not shown). -->
         <div class="frame uz">
-          <video class="smooth" data-auto src="media/taskbar_google_search.mp4" poster="media/taskbar_google_search.jpg" width="800" height="584"
-                 muted loop playsinline preload="none" aria-label="A browser with a Google search for “why platypus” and its list of suggestions; underneath, on the taskbar, pets walk along on an expedition"></video>
+          <span class="ph">In the works</span>
+          <video data-auto src="media/taskbar_village.mp4" poster="media/taskbar_village.jpg" width="960" height="120"
+                 muted loop playsinline preload="none" aria-label="The taskbar strip in Village mode: the farm village scrolls by from day into night"></video>
+          <video data-auto src="media/village_to_work.mp4" poster="media/village_to_work.jpg" width="960" height="120"
+                 muted loop playsinline preload="none" aria-label="The strip switching from Village mode down to the thin Work mode and back"></video>
+          <span class="cap">Village mode, then the switch to Work mode.</span>
         </div>
       </div>
     </div>
@@ -556,18 +566,52 @@ header,main,footer{position:relative;z-index:1}
   </section>
   <div class="twist" data-hx="0" data-r="0" aria-hidden="true"></div>
 
-  <!-- ============ 5. THREE MODES ============ -->
+  <!-- ============ 5. THE VILLAGE (WEB5, 2026-12-03) ============ -->
+  <section class="gene" id="village" aria-labelledby="h-village" tabindex="-1">
+    <div class="wrap" data-hx="1" data-r="2">
+      <div class="split wide-right">
+        <div class="uz">
+          <p class="tag" data-r="2"><i></i>Gene 05 · Village</p>
+          <h2 id="h-village">A Village That Grows</h2>
+          <p class="lede">The farm grows with you. Every building levels up as you play: the Colosseum starts as a wooden ring with two red banners and ends as a big stone arena, and the Hut gets a lean-to.</p>
+          <p class="lede muted">Tired pets walk into the Hut to rest and come back out ready. Dr. Viktor keeps an eye on things from his Lab, and the Elder is never far from the old tree.</p>
+        </div>
+        <!-- SWAP: the Colosseum's level stages, from the LEVELS 2 picks (study art, "early art" is on the picture).
+             Replace media/village_levels_colosseum.png (2181 x 474) with an in-game capture once the level art is in. -->
+        <div class="frame uz">
+          <span class="ph">Early art</span>
+          <img src="media/village_levels_colosseum.png" width="2181" height="474" loading="lazy" draggable="false"
+               alt="The Colosseum at three levels side by side: a wooden ring, then stone stages, then a grand stone arena">
+        </div>
+      </div>
+      <div class="duo uz">
+        <!-- SWAP: from branch run118 (Run 145). Replace media/hut_hot_spring.mp4 (960 x 300). -->
+        <div class="frame">
+          <span class="ph">In the works</span>
+          <video data-auto src="media/hut_hot_spring.mp4" poster="media/hut_hot_spring.jpg" width="960" height="300"
+                 muted loop playsinline preload="none" aria-label="A pet walks into the Hut, rests, and comes back out"></video>
+        </div>
+        <!-- SWAP: from main (Run 145): today's Dr. Viktor and Elder. Replace media/locals.mp4 (960 x 540) when the new NPC art is in. -->
+        <div class="frame">
+          <video data-auto src="media/locals.mp4" poster="media/locals.jpg" width="960" height="540"
+                 muted loop playsinline preload="none" aria-label="Dr. Viktor at his Lab door and the Elder by the old tree"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="twist" data-hx="0" data-r="2" aria-hidden="true"></div>
+
+  <!-- ============ 6. THREE MODES ============ -->
   <section class="gene" id="modes" aria-labelledby="h-modes" tabindex="-1">
     <div class="wrap" data-hx="1" data-r="1">
       <div class="uz">
-        <p class="tag" data-r="1"><i></i>Gene 05 · Modes</p>
+        <p class="tag" data-r="1"><i></i>Gene 06 · Modes</p>
         <h2 id="h-modes">Three Ways to Test a Pet</h2>
       </div>
       <ul class="modes uz">
         <li class="mode" data-r="3">
           <div class="shot">
-            <video data-auto src="media/13_crit_hit.mp4" poster="media/13_crit_hit.jpg" width="1280" height="690" muted loop playsinline preload="none" aria-label="A critical hit landing in a card fight"></video>
-            <span class="ph">Early build</span>
+            <video data-auto src="media/skills.mp4" poster="media/skills.jpg" width="960" height="432" muted loop playsinline preload="none" aria-label="Fight effects: poison, a shield that cracks and heals, a heal, a critical hit and a stun"></video>
           </div>
           <div class="txt">
             <div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path fill="currentColor" d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM7 7h2v2H7zM6 1h2v2H6zM8 3h2v2H8zM10 5h1v2h-1zM1 6h2v2H1zM3 8h2v2H3zM5 10h2v1H5z"/></svg></span><h3>Fight</h3></div>
@@ -596,6 +640,17 @@ header,main,footer{position:relative;z-index:1}
             <p>A coffee-break run underground: pick a path, beat the boss, cash out or dig deeper.</p>
           </div>
         </li>
+        <li class="mode" data-r="0">
+          <div class="shot">
+            <img src="media/dungeon_test.png" width="960" height="686" loading="lazy" draggable="false" alt="A meadow dungeon: a fork with two doors, one behind a river">
+            <span class="soon">In the works · Early art</span>
+          </div>
+          <div class="txt">
+            <div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path fill="currentColor" fill-rule="evenodd" d="M3 1h6v1h1v1h1v8H1V3h1V2h1zM4 5v6h4V5z"/></svg></span><h3>Dungeons</h3></div>
+            <span class="len">Found on expeditions</span>
+            <p>Some expeditions find a door. Inside, every fork is a choice, and your pets' Special parts decide which doors they can take: swim a river, hear through the dark, climb a ledge. A boss guards the chest.</p>
+          </div>
+        </li>
       </ul>
     </div>
   </section>
@@ -606,7 +661,7 @@ header,main,footer{position:relative;z-index:1}
     <div class="wrap" data-hx="1" data-r="2">
       <div class="head-row uz">
         <div>
-          <p class="tag" data-r="2"><i></i>Gene 06 · Footage</p>
+          <p class="tag" data-r="2"><i></i>Gene 07 · Footage</p>
           <h2 id="h-media">Fresh From the Farm</h2>
         </div>
         <div class="reel-nav">
@@ -617,9 +672,11 @@ header,main,footer{position:relative;z-index:1}
       <!-- SWAP (placeholders): every clip marked "Old fight screen" will be replaced when the polished fight UI is recorded. -->
       <div class="uz">
         <ul class="reel" id="reel" tabindex="0" aria-label="Clips from the latest devlog. Scroll sideways for more.">
-          <li><span class="ph">Early build</span><video data-auto src="media/02_cutin_venom_spur.mp4" poster="media/02_cutin_venom_spur.jpg" width="960" height="236" muted loop playsinline preload="none" aria-label="The platypus’s Venomous Spur special, shown as a cut-in"></video></li>
+          <li><video data-auto src="media/night_sky.mp4" poster="media/night_sky.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The full-screen farm at night: stars and the moon over the map"></video></li>
+          <li><video data-auto src="media/ult_platypus.mp4" poster="media/ult_platypus.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="The platypus’s Ultimate, Venom Spur: its cut-in, then a hit that poisons"></video></li>
+          <li><video data-auto src="media/hit_feel.mp4" poster="media/hit_feel.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="Heavy hits that pause the fight for a moment and shake the view"></video></li>
           <li><video data-auto src="media/05_pet_turn_views.mp4" poster="media/05_pet_turn_views.jpg" width="264" height="294" muted loop playsinline preload="none" aria-label="A pet turning on the spot through all its views"></video></li>
-          <li><span class="ph">Early build</span><video data-auto src="media/03_cutin_axolotl.mp4" poster="media/03_cutin_axolotl.jpg" width="960" height="236" muted loop playsinline preload="none" aria-label="The axolotl’s special, shown as a cut-in"></video></li>
+          <li><video data-auto src="media/ult_axolotl.mp4" poster="media/ult_axolotl.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="The axolotl’s Ultimate, Regrow: its cut-in, then it heals and raises a shield"></video></li>
           <li><video data-auto src="media/07_dr_viktor.mp4" poster="media/07_dr_viktor.jpg" width="1024" height="384" muted loop playsinline preload="none" aria-label="Dr. Viktor, the platypus scientist"></video></li>
           <li><span class="ph">Early build</span><video data-auto src="media/01_battle_new_look.mp4" poster="media/01_battle_new_look.jpg" width="1280" height="690" muted loop playsinline preload="none" aria-label="A card fight between two hybrid pets in the arena"></video></li>
           <li><span class="ph">Early build</span><video data-auto src="media/14_card_shuffle.mp4" poster="media/14_card_shuffle.jpg" width="1280" height="690" muted loop playsinline preload="none" aria-label="The fight cards being shuffled"></video></li>
@@ -637,12 +694,13 @@ header,main,footer{position:relative;z-index:1}
     <div class="wrap" data-hx="1" data-r="0">
       <div class="split">
         <div class="uz">
-          <p class="tag" data-r="0"><i></i>Gene 07 · Devlog</p>
+          <p class="tag" data-r="0"><i></i>Gene 08 · Devlog</p>
           <h2 id="h-devlog">Notes From the Lab</h2>
           <p class="lede">One developer, one farm, and a letter whenever there’s something worth showing.</p>
         </div>
         <ul class="logs uz">
-          <li><span class="next"><time datetime="2026-11">Coming next</time><b>Devlog #2: A New Look for Fights, a Lake, and Dr. Viktor</b></span></li>
+          <!-- EDIT on each send: the newest devlog's title, one line, and its link (the Buttondown archive until the post's own URL exists). -->
+          <li><a href="https://buttondown.com/playtipusgame/archive/" target="_blank" rel="noopener"><time>Newest</time><b>Devlog #2: The Fight Is Yours Now (and Every Pet Has an Ultimate)</b><span class="one">You pick the cards now, every species has its own Ultimate, and hits land harder.</span><i aria-hidden="true">→</i></a></li>
           <li><a href="https://buttondown.com/playtipusgame/archive/" target="_blank" rel="noopener"><time datetime="2026-10-25">25 Oct 2026</time><b>Devlog #1: Card Battles, a Growing Farm, and a Very Scientific Egg</b><i aria-hidden="true">→</i></a></li>
         </ul>
       </div>
@@ -660,7 +718,7 @@ header,main,footer{position:relative;z-index:1}
           <span class="mystery" data-r="4">???</span>
         </div>
         <p class="tier-cap">Legendary today. <b data-r="4">Mythical</b> is coming.</p>
-        <p class="tag" data-r="3"><i></i>Gene 08 · Legendary</p>
+        <p class="tag" data-r="3"><i></i>Gene 09 · Legendary</p>
         <h2 id="h-join">Hear When It Hatches</h2>
         <p class="lede" style="margin-inline:auto">Playtests, the Steam page and launch day. A letter when there’s news, and nothing in between.</p>
         <!-- Email sign-up: posts to Buttondown (newsletter "playtipusgame"), which handles CAPTCHA and the confirm email.
