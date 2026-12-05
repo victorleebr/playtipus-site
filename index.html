@@ -144,6 +144,7 @@ header,main,footer{position:relative;z-index:1}
   background:linear-gradient(currentColor,currentColor) 12px calc(100% - 8px)/0 2px no-repeat;transition:background-size .15s steps(4)}
 .nav-links a:hover{background-size:calc(100% - 24px) 2px}
 @media (min-width:900px){.nav-links{display:flex}}
+@media (min-width:900px) and (max-width:1099px){.nav-links{gap:0}.nav-links a{padding:12px 6px;font-size:.88rem;white-space:nowrap;background-position:6px calc(100% - 8px)}.nav-links a:hover{background-size:calc(100% - 12px) 2px}}
 
 /* ---------- hero: the closed helix, the helicase, and the taskbar ---------- */
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
@@ -375,6 +376,18 @@ header,main,footer{position:relative;z-index:1}
 .duo{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);align-items:start}
 @media (min-width:900px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}}
 .frame .cap{display:block;padding:8px 10px;background:var(--surface);color:var(--text);font:600 .9rem/1.35 var(--body);border-top:var(--edge) solid var(--ink)}
+/* then / now pairs (WEB5 v2): side by side on desktop, stacked on phone */
+.tn{margin-top:40px}
+.tn h3{font:800 1.25rem/1.2 var(--body);margin:0 0 6px}
+.tn .lede{margin-top:0}
+.tn-pair{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);align-items:start;margin:14px 0 0;padding:0;list-style:none}
+@media (min-width:900px){.tn-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}}
+.tn-pair figure{margin:0;min-width:0}
+.tn-pair .wide{grid-column:1/-1}
+.when{display:inline-block;margin:0 0 8px;font:700 .72rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border:1px solid var(--line);color:var(--muted)}
+.when.now{background:var(--ink);color:var(--gold);border-color:var(--gold)}
+.frame a{display:block}
+.frame.mid{max-width:640px;margin:40px auto 0}
 .logs .next{display:grid;gap:2px;padding:16px 4px;color:var(--muted);border-bottom:var(--edge) solid var(--line)}
 .weird{margin:22px auto 0;max-width:46ch;font-weight:600}
 .foot{padding:28px 0 56px;font-size:.9rem;color:var(--muted)}
@@ -398,6 +411,7 @@ header,main,footer{position:relative;z-index:1}
       <li><a href="#taskbar">Taskbar</a></li>
       <li><a href="#village">Village</a></li>
       <li><a href="#modes">Modes</a></li>
+      <li><a href="#then-now">Then &amp; Now</a></li>
       <li><a href="#devlog">Devlog</a></li>
     </ul>
     <button class="icon-btn" id="motion" type="button" aria-pressed="false" aria-label="Pause motion">
@@ -458,6 +472,13 @@ header,main,footer{position:relative;z-index:1}
             <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
           </div>
         </div>
+      </div>
+      <!-- SWAP: the breeding animation from Devlog #1 (Oct 2026, devlog1/05_breeding.gif at 2x). Replace media/breeding_oct.mp4 (768 x 576) with a capture from today's build. -->
+      <div class="frame mid uz">
+        <span class="ph">Early build</span>
+        <video data-auto src="media/breeding_oct.mp4" poster="media/breeding_oct.jpg" width="768" height="576"
+               muted loop playsinline preload="none" aria-label="Two pets meet at the Lab, then the breeding plays out at the cell level: chromosomes pair up and swap pieces, an egg forms and a tiny embryo curls up inside it"></video>
+        <span class="cap">When two pets breed, you watch it happen at the cell level: chromosomes pair up and swap pieces, then the egg forms.</span>
       </div>
     </div>
   </section>
@@ -525,11 +546,11 @@ header,main,footer{position:relative;z-index:1}
           <p class="lede muted">Six parts, six cards: four skill cards, the Basic and the Ultimate. The draw pile shuffles two copies of each skill card; the Basic is always in reach, and the Ultimate waits for its meter.</p>
           
         </div>
-        <!-- SWAP: captured offscreen from the game (main, Run 145, 2026-12-03: a whole turn, orbs landing, the new hit effects). Replace media/fight_turn.mp4 (960 x 518) when the fight UI is final. -->
+        <!-- SWAP: captured offscreen from the game (Run 148, 2026-12-05, main + the fennec ear fix: a whole turn, the picks slide over the pet's head, the orbs land, the new hit effects). Replace media/fight_turn.mp4 (960 x 518) when the fight UI is final. -->
         <div class="frame uz">
           <span class="ph">Work in progress</span>
           <video data-auto src="media/fight_turn.mp4" poster="media/fight_turn.jpg" width="960" height="518"
-                 muted loop playsinline preload="none" aria-label="One whole turn of a card fight: cards are picked, energy orbs sink into them, and two pets trade blows"></video>
+                 muted loop playsinline preload="none" aria-label="One whole turn of a card fight: cards are picked and slide up over the pet's head, energy orbs land on them, and two pets trade blows"></video>
         </div>
       </div>
     </div>
@@ -547,16 +568,14 @@ header,main,footer{position:relative;z-index:1}
           <p class="lede muted">Search for something, answer a mail, write your code. Your pets keep walking underneath, past your open apps and your clock.</p>
           <p class="lede muted">When you want to look, the strip opens into a little village. When you need to focus, it slides down into a thin Work strip that stays out of the way.</p>
         </div>
-        <!-- SWAP: the village strip (branch run118, Run 145 capture, not in the released game yet): Village mode, then the
-             slide to Work mode. Replace media/taskbar_village.mp4 and media/village_to_work.mp4 (960 x 120 each).
-             The old Google-search recording is kept in media/taskbar_google_search.mp4 (not shown). -->
+        <!-- SWAP: the village strip (branch run118, Run 145 capture, not in the released game yet): Village mode, day into night.
+             Replace media/taskbar_village.mp4 (960 x 120). The Village -> Work clip was dropped (WEB5 v2, 2026-12-05: the switch
+             doesn't match Victor's spec yet). The old Google-search recording is kept in media/taskbar_google_search.mp4 (not shown). -->
         <div class="frame uz">
           <span class="ph">In the works</span>
           <video data-auto src="media/taskbar_village.mp4" poster="media/taskbar_village.jpg" width="960" height="120"
                  muted loop playsinline preload="none" aria-label="The taskbar strip in Village mode: the farm village scrolls by from day into night"></video>
-          <video data-auto src="media/village_to_work.mp4" poster="media/village_to_work.jpg" width="960" height="120"
-                 muted loop playsinline preload="none" aria-label="The strip switching from Village mode down to the thin Work mode and back"></video>
-          <span class="cap">Village mode, then the switch to Work mode.</span>
+          <span class="cap">Village mode, from day into night.</span>
         </div>
       </div>
     </div>
@@ -656,12 +675,101 @@ header,main,footer{position:relative;z-index:1}
   </section>
   <div class="twist" data-hx="0" data-r="1" aria-hidden="true"></div>
 
-  <!-- ============ 6. THE CLIP REEL ============ -->
+  <!-- ============ 7. THEN AND NOW (WEB5 v2, 2026-12-05: the Devlog #1 builds next to today's) ============ -->
+  <section class="gene" id="then-now" aria-labelledby="h-then-now" tabindex="-1">
+    <div class="wrap" data-hx="1" data-r="3">
+      <div class="uz">
+        <p class="tag" data-r="3"><i></i>Gene 07 · Then &amp; Now</p>
+        <h2 id="h-then-now">Then and Now</h2>
+        <p class="lede">The first newsletter went out in October. Here is what those early builds looked like, next to the game today.</p>
+      </div>
+
+      <!-- SWAP: then = devlog1/01_card_tray.gif (Oct 2026); now = devlog2/13_cards_today (Run 148, 2026-12-05). -->
+      <div class="tn uz">
+        <h3>The Cards</h3>
+        <p class="lede muted">Then, the cards played themselves, one each beat. Now you pick them: each pick slides up over your pet’s head, and the Energy orbs land when you end the turn.</p>
+        <ul class="tn-pair">
+          <li><figure>
+            <figcaption class="when">Then (Oct 2026)</figcaption>
+            <div class="frame">
+              <video data-auto src="media/cards_oct.mp4" poster="media/cards_oct.jpg" width="1200" height="400"
+                     muted loop playsinline preload="none" aria-label="The October card tray: the cards are drawn and played on their own, one each beat"></video>
+            </div>
+          </figure></li>
+          <li><figure>
+            <figcaption class="when now">Now (Dec 2026)</figcaption>
+            <div class="frame">
+              <video data-auto src="media/cards_today.mp4" poster="media/cards_today.jpg" width="960" height="376"
+                     muted loop playsinline preload="none" aria-label="Today's cards: the hand, three picks sliding up over the pet's head, End Turn, and the Energy orbs landing"></video>
+            </div>
+          </figure></li>
+        </ul>
+      </div>
+
+      <!-- SWAP: then = devlog1/03_boss_fight.gif (Oct 2026); now = devlog2/14_expedition_fight (Run 148, 2026-12-05). -->
+      <div class="tn uz">
+        <h3>Fights on Expedition</h3>
+        <p class="lede muted">Then, the boss fight played out on the strip itself. Now it opens in its own fight window above the expedition, with the same card fights as the Colosseum.</p>
+        <ul class="tn-pair">
+          <li><figure>
+            <figcaption class="when">Then (Oct 2026)</figcaption>
+            <div class="frame">
+              <video data-auto src="media/expedition_fight_oct.mp4" poster="media/expedition_fight_oct.jpg" width="1080" height="210"
+                     muted loop playsinline preload="none" aria-label="The October expedition boss fight: a party of three and the boss face each other on the taskbar strip"></video>
+            </div>
+          </figure></li>
+          <li><figure>
+            <figcaption class="when now">Now (Dec 2026)</figcaption>
+            <div class="frame">
+              <video data-auto src="media/expedition_fight.mp4" poster="media/expedition_fight.jpg" width="960" height="278"
+                     muted loop playsinline preload="none" aria-label="Today's expedition boss fight: a fight window opens over the meadow, the party beats a fennec boss, and the expedition reads Cleared"></video>
+            </div>
+          </figure></li>
+        </ul>
+      </div>
+
+      <!-- SWAP: Sep 2026 = devlog3/00_first_farm.png (redrawn from commit 1a8408306's farm scene, placeholder boxes);
+           Oct 2026 = devlog1/06_new_farm_wip.gif; now = devlog3/11_full_map_today.png (main's Full Screen map by day, 2800 x 890,
+           sky + backdrop; the new Mine is not on main's map yet). Replace media/farm_today.jpg once the new Mine is in. -->
+      <div class="tn uz">
+        <h3>The Farm</h3>
+        <p class="lede muted">It started as coloured boxes. In October came the rough layout of a farm that grows as you play. Today it is the whole map, with a sky and hills behind it.</p>
+        <ul class="tn-pair">
+          <li><figure>
+            <figcaption class="when">Then (Sep 2026)</figcaption>
+            <div class="frame">
+              <img src="media/farm_sep.png" width="1280" height="720" loading="lazy" draggable="false"
+                   alt="The very first farm map: coloured boxes for the Platypus Hut, a pond, a track, an arena, five empty plots and locked land in the corners">
+            </div>
+          </figure></li>
+          <li><figure>
+            <figcaption class="when">Then (Oct 2026)</figcaption>
+            <div class="frame">
+              <video data-auto src="media/farm_oct.mp4" poster="media/farm_oct.jpg" width="916" height="506"
+                     muted loop playsinline preload="none" aria-label="The October farm, a rough layout: a hut, a little lab and a big old tree, with more areas to open"></video>
+            </div>
+          </figure></li>
+          <li class="wide"><figure>
+            <figcaption class="when now">Now (Dec 2026)</figcaption>
+            <div class="frame">
+              <a href="media/farm_today.jpg" target="_blank" rel="noopener" aria-label="Open today's whole farm map at full size">
+                <img src="media/farm_today.jpg" width="2800" height="890" loading="lazy" draggable="false"
+                     alt="Today's whole farm map by day, every area open, with the sky and the hills behind it">
+              </a>
+            </div>
+          </figure></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="twist" data-hx="0" data-r="3" aria-hidden="true"></div>
+
+  <!-- ============ 8. THE CLIP REEL ============ -->
   <section class="gene" id="media" aria-labelledby="h-media" tabindex="-1">
     <div class="wrap" data-hx="1" data-r="2">
       <div class="head-row uz">
         <div>
-          <p class="tag" data-r="2"><i></i>Gene 07 · Footage</p>
+          <p class="tag" data-r="2"><i></i>Gene 08 · Footage</p>
           <h2 id="h-media">Fresh From the Farm</h2>
         </div>
         <div class="reel-nav">
@@ -669,18 +777,15 @@ header,main,footer{position:relative;z-index:1}
           <button class="icon-btn" id="reel-next" type="button" aria-label="More clips" aria-controls="reel"><svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M2 1h2v2H2zM4 3h2v2H4zM6 4h2v2H6zM4 5h2v2H4zM2 7h2v2H2z"/></svg></button>
         </div>
       </div>
-      <!-- SWAP (placeholders): every clip marked "Old fight screen" will be replaced when the polished fight UI is recorded. -->
+      <!-- WEB5 v2 (2026-12-05): only the fennec Ultimate (the plan); the old platypus / axolotl Ultimates and the Early-build fight clips
+           (01 battle, 14 card shuffle, 10 cards old vs new) left the reel: the Then & Now section shows the old builds now. Files kept in media/. -->
       <div class="uz">
         <ul class="reel" id="reel" tabindex="0" aria-label="Clips from the latest devlog. Scroll sideways for more.">
           <li><video data-auto src="media/night_sky.mp4" poster="media/night_sky.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The full-screen farm at night: stars and the moon over the map"></video></li>
-          <li><video data-auto src="media/ult_platypus.mp4" poster="media/ult_platypus.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="The platypus’s Ultimate, Venom Spur: its cut-in, then a hit that poisons"></video></li>
+          <li><video data-auto src="media/ult_fennec_fox.mp4" poster="media/ult_fennec_fox.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="The fennec fox’s Ultimate, Sharp Hearing: its cut-in, three quick hits, then its ears glow red as it gets ready to dodge the next attack"></video></li>
           <li><video data-auto src="media/hit_feel.mp4" poster="media/hit_feel.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="Heavy hits that pause the fight for a moment and shake the view"></video></li>
           <li><video data-auto src="media/05_pet_turn_views.mp4" poster="media/05_pet_turn_views.jpg" width="264" height="294" muted loop playsinline preload="none" aria-label="A pet turning on the spot through all its views"></video></li>
-          <li><video data-auto src="media/ult_axolotl.mp4" poster="media/ult_axolotl.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="The axolotl’s Ultimate, Regrow: its cut-in, then it heals and raises a shield"></video></li>
           <li><video data-auto src="media/07_dr_viktor.mp4" poster="media/07_dr_viktor.jpg" width="1024" height="384" muted loop playsinline preload="none" aria-label="Dr. Viktor, the platypus scientist"></video></li>
-          <li><span class="ph">Early build</span><video data-auto src="media/01_battle_new_look.mp4" poster="media/01_battle_new_look.jpg" width="1280" height="690" muted loop playsinline preload="none" aria-label="A card fight between two hybrid pets in the arena"></video></li>
-          <li><span class="ph">Early build</span><video data-auto src="media/14_card_shuffle.mp4" poster="media/14_card_shuffle.jpg" width="1280" height="690" muted loop playsinline preload="none" aria-label="The fight cards being shuffled"></video></li>
-          <li><span class="ph">Early build</span><img src="media/10_cards_old_vs_new.png" width="1760" height="900" loading="lazy" draggable="false" alt="The fight cards: the old look next to the new look"></li>
         </ul>
         <div class="chromo" id="chromo" aria-hidden="true"><span></span><span></span><b></b></div>
         <p class="reel-hint"><svg viewBox="0 0 10 10" aria-hidden="true"><path fill="currentColor" d="M0 4h2v2H0zM2 3h1v4H2zM8 4h2v2H8zM7 3h1v4H7zM4 4h2v2H4z"/></svg>Drag the reel, slide the chromosome, or use the arrows.</p>
@@ -689,12 +794,12 @@ header,main,footer{position:relative;z-index:1}
   </section>
   <div class="twist" data-hx="0" data-r="2" aria-hidden="true"></div>
 
-  <!-- ============ 7. DEVLOG (placeholder entries) ============ -->
+  <!-- ============ 9. DEVLOG (placeholder entries) ============ -->
   <section class="gene" id="devlog" aria-labelledby="h-devlog" tabindex="-1">
     <div class="wrap" data-hx="1" data-r="0">
       <div class="split">
         <div class="uz">
-          <p class="tag" data-r="0"><i></i>Gene 08 · Devlog</p>
+          <p class="tag" data-r="0"><i></i>Gene 09 · Devlog</p>
           <h2 id="h-devlog">Notes From the Lab</h2>
           <p class="lede">One developer, one farm, and a letter whenever there’s something worth showing.</p>
         </div>
@@ -708,7 +813,7 @@ header,main,footer{position:relative;z-index:1}
   </section>
   <div class="twist" data-hx="0" data-r="3" aria-hidden="true"></div>
 
-  <!-- ============ 8. JOIN: the Legendary hybrid ============ -->
+  <!-- ============ 10. JOIN: the Legendary hybrid ============ -->
   <section class="gene" id="join" aria-labelledby="h-join" tabindex="-1">
     <div class="wrap join" data-hx="1" data-r="3">
       <div class="uz">
@@ -718,7 +823,7 @@ header,main,footer{position:relative;z-index:1}
           <span class="mystery" data-r="4">???</span>
         </div>
         <p class="tier-cap">Legendary today. <b data-r="4">Mythical</b> is coming.</p>
-        <p class="tag" data-r="3"><i></i>Gene 09 · Legendary</p>
+        <p class="tag" data-r="3"><i></i>Gene 10 · Legendary</p>
         <h2 id="h-join">Hear When It Hatches</h2>
         <p class="lede" style="margin-inline:auto">Playtests, the Steam page and launch day. A letter when there’s news, and nothing in between.</p>
         <!-- Email sign-up: posts to Buttondown (newsletter "playtipusgame"), which handles CAPTCHA and the confirm email.
