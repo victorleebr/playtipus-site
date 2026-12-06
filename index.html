@@ -546,7 +546,7 @@ header,main,footer{position:relative;z-index:1}
           <p class="lede muted">Six parts, six cards: four skill cards, the Basic and the Ultimate. The draw pile shuffles two copies of each skill card; the Basic is always in reach, and the Ultimate waits for its meter.</p>
           
         </div>
-        <!-- SWAP: captured offscreen from the game (Run 148, 2026-12-05, main + the fennec ear fix: a whole turn, the picks slide over the pet's head, the orbs land, the new hit effects). Replace media/fight_turn.mp4 (960 x 518) when the fight UI is final. -->
+        <!-- SWAP: captured offscreen from the game (Run 154 re-take 2026-12-06 on main with the PIXELFX 2 effects; recipe from Run 148: a whole turn, the picks slide over the pet's head, the orbs land, the new hit effects). Replace media/fight_turn.mp4 (960 x 518) when the fight UI is final. -->
         <div class="frame uz">
           <span class="ph">Work in progress</span>
           <video data-auto src="media/fight_turn.mp4" poster="media/fight_turn.jpg" width="960" height="518"
@@ -568,14 +568,25 @@ header,main,footer{position:relative;z-index:1}
           <p class="lede muted">Search for something, answer a mail, write your code. Your pets keep walking underneath, past your open apps and your clock.</p>
           <p class="lede muted">When you want to look, the strip opens into a little village. When you need to focus, it slides down into a thin Work strip that stays out of the way.</p>
         </div>
-        <!-- SWAP: the village strip (branch run118, Run 145 capture, not in the released game yet): Village mode, day into night.
-             Replace media/taskbar_village.mp4 (960 x 120). The Village -> Work clip was dropped (WEB5 v2, 2026-12-05: the switch
-             doesn't match Victor's spec yet). The old Google-search recording is kept in media/taskbar_google_search.mp4 (not shown). -->
-        <div class="frame uz">
-          <span class="ph">In the works</span>
-          <video data-auto src="media/taskbar_village.mp4" poster="media/taskbar_village.jpg" width="960" height="120"
-                 muted loop playsinline preload="none" aria-label="The taskbar strip in Village mode: the farm village scrolls by from day into night"></video>
-          <span class="cap">Village mode, from day into night.</span>
+        <!-- SWAP: the village strip on the real Windows taskbar (branch run118, Run 154 capture 2026-12-06, the new meadow grass;
+             not in the released game yet). Replace media/taskbar_village.mp4 (960 x 178).
+             The old Google-search recording is kept in media/taskbar_google_search.mp4 (not shown). -->
+        <div class="uz">
+          <div class="frame">
+            <span class="ph">In the works</span>
+            <video data-auto src="media/taskbar_village.mp4" poster="media/taskbar_village.jpg" width="960" height="178"
+                   muted loop playsinline preload="none" aria-label="The taskbar strip in Village mode by day, on a real Windows taskbar: the village glides by, from the lake and the run beach to the Lab"></video>
+            <span class="cap">Village mode, by day.</span>
+          </div>
+          <!-- OPTIONAL (Run 154, 2026-12-06): Run 150's "shrink" Village -> Work switch on the real taskbar (branch run118).
+               Waiting for Victor's yes that it matches his spec: if not, DELETE this whole <div class="frame"> block and the files
+               media/village_to_work.mp4 / .jpg. Nothing else depends on it. -->
+          <div class="frame">
+            <span class="ph">In the works</span>
+            <video data-auto src="media/village_to_work.mp4" poster="media/village_to_work.jpg" width="960" height="178"
+                   muted loop playsinline preload="none" aria-label="One click and the village sinks down into a slim strip of grass above the taskbar, then grows back"></video>
+            <span class="cap">One click: down to the slim Work strip, and back.</span>
+          </div>
         </div>
       </div>
     </div>
@@ -630,7 +641,8 @@ header,main,footer{position:relative;z-index:1}
       <ul class="modes uz">
         <li class="mode" data-r="3">
           <div class="shot">
-            <video data-auto src="media/skills.mp4" poster="media/skills.jpg" width="960" height="432" muted loop playsinline preload="none" aria-label="Fight effects: poison, a shield that cracks and heals, a heal, a critical hit and a stun"></video>
+            <!-- Run 154: media/new_effects.mp4 (the axolotl's Ultimate: heal ring + Shield, PIXELFX 2) replaces media/skills.mp4 (old effects; file kept). -->
+            <video data-auto src="media/new_effects.mp4" poster="media/new_effects.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="The axolotl's Ultimate, Regrow: its cut-in, then a mint-green ring rises over it as it heals and puts up a Shield"></video>
           </div>
           <div class="txt">
             <div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path fill="currentColor" d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM7 7h2v2H7zM6 1h2v2H6zM8 3h2v2H8zM10 5h1v2h-1zM1 6h2v2H1zM3 8h2v2H3zM5 10h2v1H5z"/></svg></span><h3>Fight</h3></div>
@@ -730,7 +742,7 @@ header,main,footer{position:relative;z-index:1}
 
       <!-- SWAP: Sep 2026 = devlog3/00_first_farm.png (redrawn from commit 1a8408306's farm scene, placeholder boxes);
            Oct 2026 = devlog1/06_new_farm_wip.gif; now = devlog3/11_full_map_today.png (main's Full Screen map by day, 2800 x 890,
-           sky + backdrop; the new Mine is not on main's map yet). Replace media/farm_today.jpg once the new Mine is in. -->
+           sky + backdrop; Run 154 re-take with the far-bank run track; the new Mine is not on main's map yet). Replace media/farm_today.jpg once the new Mine is in. -->
       <div class="tn uz">
         <h3>The Farm</h3>
         <p class="lede muted">It started as coloured boxes. In October came the rough layout of a farm that grows as you play. Today it is the whole map, with a sky and hills behind it.</p>
@@ -754,7 +766,7 @@ header,main,footer{position:relative;z-index:1}
             <div class="frame">
               <a href="media/farm_today.jpg" target="_blank" rel="noopener" aria-label="Open today's whole farm map at full size">
                 <img src="media/farm_today.jpg" width="2800" height="890" loading="lazy" draggable="false"
-                     alt="Today's whole farm map by day, every area open, with the sky and the hills behind it">
+                     alt="Today's whole farm map by day, every area open, with the sky and the hills behind it and a running track along the river's far bank">
               </a>
             </div>
           </figure></li>
@@ -783,6 +795,8 @@ header,main,footer{position:relative;z-index:1}
         <ul class="reel" id="reel" tabindex="0" aria-label="Clips from the latest devlog. Scroll sideways for more.">
           <li><video data-auto src="media/night_sky.mp4" poster="media/night_sky.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The full-screen farm at night: stars and the moon over the map"></video></li>
           <li><video data-auto src="media/ult_fennec_fox.mp4" poster="media/ult_fennec_fox.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="The fennec fox’s Ultimate, Sharp Hearing: its cut-in, three quick hits, then its ears glow red as it gets ready to dodge the next attack"></video></li>
+          <li><video data-auto src="media/run_track.mp4" poster="media/run_track.jpg" width="960" height="300" muted loop playsinline preload="none" aria-label="Four pets racing along the running track by the river, under the start and finish arches"></video></li>
+          <li><video data-auto src="media/chest_open.mp4" poster="media/chest_open.jpg" width="600" height="288" muted loop playsinline preload="none" aria-label="A gold chest rattles, hops open, and its loot flies out and lands in a row"></video></li>
           <li><video data-auto src="media/hit_feel.mp4" poster="media/hit_feel.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="Heavy hits that pause the fight for a moment and shake the view"></video></li>
           <li><video data-auto src="media/05_pet_turn_views.mp4" poster="media/05_pet_turn_views.jpg" width="264" height="294" muted loop playsinline preload="none" aria-label="A pet turning on the spot through all its views"></video></li>
           <li><video data-auto src="media/07_dr_viktor.mp4" poster="media/07_dr_viktor.jpg" width="1024" height="384" muted loop playsinline preload="none" aria-label="Dr. Viktor, the platypus scientist"></video></li>
