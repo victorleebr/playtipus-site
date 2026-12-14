@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playtipus: breed hybrid pets on your Windows taskbar</title>
-<meta name="description" content="Playtipus is a cozy pixel-art pet-breeding game that lives on your Windows taskbar. Every pet is 5 swappable parts. Mix two parents and see what hatches.">
+<meta name="description" content="Playtipus is a cozy pixel-art pet-breeding game that lives on your Windows taskbar. Every pet is 6 swappable parts. Mix two parents and see what hatches.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbf7ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1620" media="(prefers-color-scheme: dark)">
@@ -265,6 +265,7 @@ header,main,footer{position:relative;z-index:1}
   100%{opacity:0;transform:translate(var(--x),var(--y))}}
 @media (prefers-reduced-motion:reduce){.child.pop,.child.lg{animation:none}.spark.go i{animation:none;opacity:1;transform:translate(var(--x),calc(var(--y) + 20px))}}
 .verdict{font-weight:600;text-align:center;min-height:3.2em;font-variant-numeric:tabular-nums}
+.toy{text-align:center;font-size:.8rem;color:var(--muted);margin-top:4px}
 .verdict em{font-style:normal;font-weight:800;color:var(--b-name)}
 @media (min-width:900px){.bench{padding:22px 24px 24px}.parents .pet{--s:3}.child{--s:4}.rung button{font-size:1rem}}
 
@@ -314,7 +315,7 @@ header,main,footer{position:relative;z-index:1}
 .burrow::after{content:"";position:absolute;right:8%;bottom:30%;width:34%;aspect-ratio:1.5;border-radius:50% 50% 0 0;background:var(--ink)}
 .soon{position:absolute;left:8px;top:8px;font:700 .68rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;background:var(--ink);color:var(--gold);border:1px solid var(--gold)}
 @media (min-width:900px){
-  .modes{grid-template-columns:repeat(2,1fr);gap:24px}
+  .modes{grid-template-columns:repeat(3,1fr);gap:24px}
   .mode{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .mode .shot{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:var(--edge) solid var(--line)}
   .mode .txt{padding:16px 18px 20px;gap:10px}
@@ -388,6 +389,9 @@ header,main,footer{position:relative;z-index:1}
 .when.now{background:var(--ink);color:var(--gold);border-color:var(--gold)}
 .frame a{display:block}
 .frame.mid{max-width:640px;margin:40px auto 0}
+.privacy{margin:10px auto 0;max-width:52ch;font-size:.82rem;line-height:1.45;color:var(--muted)}
+.privacy a{color:inherit}
+.sum .back{display:inline-block;margin-left:6px;font:700 .62rem/1 var(--body);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:3px 5px;background:var(--ink);color:var(--gold);border:1px solid var(--gold);vertical-align:middle}
 .logs .next{display:grid;gap:2px;padding:16px 4px;color:var(--muted);border-bottom:var(--edge) solid var(--line)}
 .weird{margin:22px auto 0;max-width:46ch;font-weight:600}
 .foot{padding:28px 0 56px;font-size:.9rem;color:var(--muted)}
@@ -428,7 +432,7 @@ header,main,footer{position:relative;z-index:1}
     <div class="enter">
       <h1 translate="no">Playtipus</h1>
       <p class="pitch">Breed odd little hybrid pets on your Windows taskbar.</p>
-      <p class="fact">Every pet is <b>5</b> swappable parts. The <b>5</b> species in the game today already make <b>3,200,000</b> different pets before you count the colours, and the champions are hybrids.</p>
+      <p class="fact">Every pet is <b>6</b> swappable parts. The <b>6</b> species in the game today already make <b>191,102,976</b> different pets before you count the colours, and the champions are hybrids.</p>
       <div class="cta">
         <a class="btn" href="#join">Join the Newsletter</a>
         <a class="btn ghost" href="#breeding">Mix Two Pets</a>
@@ -451,8 +455,8 @@ header,main,footer{position:relative;z-index:1}
       <div class="split">
         <div class="uz">
           <p class="tag" data-r="1"><i></i>Gene 01 · Breeding</p>
-          <h2 id="h-breeding">Five Parts, Two Parents</h2>
-          <p class="lede">Head, body, legs, tail and a Special. A baby takes each part from one parent, a coin flip every time, then rolls that part’s rarity.</p>
+          <h2 id="h-breeding">Six Parts, Two Parents</h2>
+          <p class="lede">Head, body, front legs, back legs, tail and a Special. A baby takes each part from one parent, a coin flip every time, then rolls that part’s rarity.</p>
           <p class="lede muted">Now and then a hidden gene from a grandparent wakes up instead: here, a Fennec Fox or a Saiga. That’s not a mutation, it’s heredity: every part also carries the genes of the parents, grandparents and great-grandparents behind it. Click a side of a rung to choose yourself, or let the egg decide.</p>
           <div class="cta">
             <button class="btn" type="button" id="breed">Breed Again</button>
@@ -470,6 +474,7 @@ header,main,footer{position:relative;z-index:1}
             <div class="spark" id="spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <span class="pet child" id="child" role="img" aria-label="The baby"></span>
             <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+            <p class="toy">A small toy version: here front and back legs move as one part.</p>
           </div>
         </div>
       </div>
@@ -492,13 +497,14 @@ header,main,footer{position:relative;z-index:1}
           <p class="tag" data-r="2"><i></i>Gene 02 · Hybrids</p>
           <h2 id="h-hybrids">The Best Pets Are Hybrids. So Are the Worst.</h2>
           <p class="lede">A pure-bred is good, but every species has a weak part. Breed round it and you get a champion. Stack the weak parts on one unlucky baby and you get a pet only its owner could love.</p>
-          <p class="total"><b>≈ 13 Billion</b><span>different pets, from 5 species</span></p>
+          <p class="total"><b>≈ 765 Billion</b><span>different pets, from 6 species</span></p>
           <ul class="sum">
-            <li><span>Parts and rarities, exact</span><b>3,200,000</b><small>5 species for each of 5 parts (3,125), times 4 rarities for each part (1,024).</small></li>
-            <li><span>Shade, pale to deep</span><b>× 1,001</b><small>One gene per pet, from 0.000 to 1.000.</small></li>
+            <!-- WEB6: 6 species ^ 6 parts = 46,656; 4 rarities ^ 6 parts = 4,096; x = 191,102,976. x 1,001 shades x 4 Harmony = 765,175,315,904. -->
+            <li><span>Parts and rarities, exact</span><b>191,102,976</b><small>6 species for each of 6 parts (46,656), times 4 rarities for each part (4,096).</small></li>
+            <li><span>Shade, pale to deep <em class="back">Coming back</em></span><b>× 1,001</b><small>One gene per pet, from 0.000 to 1.000. Being rebuilt for the new pet art.</small></li>
             <li><span>Harmony</span><b>× 4</b><small>How far the borrowed parts take on the body’s colours, in 4 steps.</small></li>
-            <li><span>All together, roughly</span><b>1.3 × 10<sup>10</sup></b><small>Rough, because two neighbouring shades are closer than your eye can tell.</small></li>
-            <li><span>An exact twin</span><b>1 in 13 billion</b><small>If every mix were as likely as the next. Brothers and sisters come a lot closer.</small></li>
+            <li><span>All together, roughly</span><b>7.7 × 10<sup>11</sup></b><small>Rough, because two neighbouring shades are closer than your eye can tell.</small></li>
+            <li><span>An exact twin</span><b>1 in 765 billion</b><small>If every mix were as likely as the next. Brothers and sisters come a lot closer.</small></li>
           </ul>
         </div>
         <div class="lineup uz">
@@ -575,17 +581,8 @@ header,main,footer{position:relative;z-index:1}
           <div class="frame">
             <span class="ph">In the works</span>
             <video data-auto src="media/taskbar_village.mp4" poster="media/taskbar_village.jpg" width="960" height="178"
-                   muted loop playsinline preload="none" aria-label="The taskbar strip in Village mode by day, on a real Windows taskbar: the village glides by, from the lake and the run beach to the Lab"></video>
+                   muted loop playsinline preload="none" aria-label="The taskbar strip in Village mode by day, on a real Windows taskbar: the village glides by, past the Hut, the windmill and the Workshop to the Lab"></video>
             <span class="cap">Village mode, by day.</span>
-          </div>
-          <!-- OPTIONAL (Run 154, 2026-12-06): Run 150's "shrink" Village -> Work switch on the real taskbar (branch run118).
-               Waiting for Victor's yes that it matches his spec: if not, DELETE this whole <div class="frame"> block and the files
-               media/village_to_work.mp4 / .jpg. Nothing else depends on it. -->
-          <div class="frame">
-            <span class="ph">In the works</span>
-            <video data-auto src="media/village_to_work.mp4" poster="media/village_to_work.jpg" width="960" height="178"
-                   muted loop playsinline preload="none" aria-label="One click and the village sinks down into a slim strip of grass above the taskbar, then grows back"></video>
-            <span class="cap">One click: down to the slim Work strip, and back.</span>
           </div>
         </div>
       </div>
@@ -615,10 +612,10 @@ header,main,footer{position:relative;z-index:1}
         </div>
       </div>
       <div class="duo uz">
-        <!-- SWAP: from branch run118 (Run 145). Replace media/hut_hot_spring.mp4 (960 x 300). -->
+        <!-- SWAP: from branch run118 (Run 145). Replace media/hut_hot_spring.mp4 (WEB6: cropped to 900 x 220 to cut a dev overlay; re-take planned). -->
         <div class="frame">
           <span class="ph">In the works</span>
-          <video data-auto src="media/hut_hot_spring.mp4" poster="media/hut_hot_spring.jpg" width="960" height="300"
+          <video data-auto src="media/hut_hot_spring.mp4" poster="media/hut_hot_spring.jpg" width="900" height="220"
                  muted loop playsinline preload="none" aria-label="A pet walks into the Hut, rests, and comes back out"></video>
         </div>
         <!-- SWAP: from main (Run 145): today's Dr. Viktor and Elder. Replace media/locals.mp4 (960 x 540) when the new NPC art is in. -->
@@ -653,22 +650,12 @@ header,main,footer{position:relative;z-index:1}
         <li class="mode" data-r="1">
           <div class="shot">
             <video data-auto src="media/expedition_walk.mp4" poster="media/expedition_walk.jpg" width="516" height="348" muted loop playsinline preload="none" aria-label="A pet on an expedition, walking along the taskbar just above the search box"></video>
+            <span class="soon">Early build</span>
           </div>
           <div class="txt">
             <div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path fill="currentColor" d="M3 1h1v10H3zM4 1h5v1h1v2H9v1H4zM1 11h6v1H1z"/></svg></span><h3>Expedition</h3></div>
             <span class="len">30 min – 8 h</span>
             <p>Send a party off along your taskbar and keep working. A boss waits at the end.</p>
-          </div>
-        </li>
-        <li class="mode" data-r="2">
-          <div class="shot burrow">
-            <span class="walker w-d n10" aria-hidden="true"></span>
-            <span class="soon">In the works · No clip yet</span>
-          </div>
-          <div class="txt">
-            <div class="top"><span class="ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path fill="currentColor" fill-rule="evenodd" d="M1 11V9h1V7h1V5h1V4h1V3h2v1h1v1h1v2h1v2h1v2zM5 11V8h2v3z"/></svg></span><h3>Burrow</h3></div>
-            <span class="len">5 min</span>
-            <p>A coffee-break run underground: pick a path, beat the boss, cash out or dig deeper.</p>
           </div>
         </li>
         <li class="mode" data-r="0">
@@ -743,35 +730,7 @@ header,main,footer{position:relative;z-index:1}
       <!-- SWAP: Sep 2026 = devlog3/00_first_farm.png (redrawn from commit 1a8408306's farm scene, placeholder boxes);
            Oct 2026 = devlog1/06_new_farm_wip.gif; now = devlog3/11_full_map_today.png (main's Full Screen map by day, 2800 x 890,
            sky + backdrop; Run 154 re-take with the far-bank run track; the new Mine is not on main's map yet). Replace media/farm_today.jpg once the new Mine is in. -->
-      <div class="tn uz">
-        <h3>The Farm</h3>
-        <p class="lede muted">It started as coloured boxes. In October came the rough layout of a farm that grows as you play. Today it is the whole map, with a sky and hills behind it.</p>
-        <ul class="tn-pair">
-          <li><figure>
-            <figcaption class="when">Then (Sep 2026)</figcaption>
-            <div class="frame">
-              <img src="media/farm_sep.png" width="1280" height="720" loading="lazy" draggable="false"
-                   alt="The very first farm map: coloured boxes for the Platypus Hut, a pond, a track, an arena, five empty plots and locked land in the corners">
-            </div>
-          </figure></li>
-          <li><figure>
-            <figcaption class="when">Then (Oct 2026)</figcaption>
-            <div class="frame">
-              <video data-auto src="media/farm_oct.mp4" poster="media/farm_oct.jpg" width="916" height="506"
-                     muted loop playsinline preload="none" aria-label="The October farm, a rough layout: a hut, a little lab and a big old tree, with more areas to open"></video>
-            </div>
-          </figure></li>
-          <li class="wide"><figure>
-            <figcaption class="when now">Now (Dec 2026)</figcaption>
-            <div class="frame">
-              <a href="media/farm_today.jpg" target="_blank" rel="noopener" aria-label="Open today's whole farm map at full size">
-                <img src="media/farm_today.jpg" width="2800" height="890" loading="lazy" draggable="false"
-                     alt="Today's whole farm map by day, every area open, with the sky and the hills behind it and a running track along the river's far bank">
-              </a>
-            </div>
-          </figure></li>
-        </ul>
-      </div>
+      <!-- WEB6 2026-12-13: the Farm row is hidden until the new map style (its "Now" picture shows the run track). Restore from branch web5. -->
     </div>
   </section>
   <div class="twist" data-hx="0" data-r="3" aria-hidden="true"></div>
@@ -795,7 +754,6 @@ header,main,footer{position:relative;z-index:1}
         <ul class="reel" id="reel" tabindex="0" aria-label="Clips from the latest devlog. Scroll sideways for more.">
           <li><video data-auto src="media/night_sky.mp4" poster="media/night_sky.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="The full-screen farm at night: stars and the moon over the map"></video></li>
           <li><video data-auto src="media/ult_fennec_fox.mp4" poster="media/ult_fennec_fox.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="The fennec fox’s Ultimate, Sharp Hearing: its cut-in, three quick hits, then its ears glow red as it gets ready to dodge the next attack"></video></li>
-          <li><video data-auto src="media/run_track.mp4" poster="media/run_track.jpg" width="960" height="300" muted loop playsinline preload="none" aria-label="Four pets racing along the running track by the river, under the start and finish arches"></video></li>
           <li><video data-auto src="media/chest_open.mp4" poster="media/chest_open.jpg" width="600" height="288" muted loop playsinline preload="none" aria-label="A gold chest rattles, hops open, and its loot flies out and lands in a row"></video></li>
           <li><video data-auto src="media/hit_feel.mp4" poster="media/hit_feel.jpg" width="960" height="518" muted loop playsinline preload="none" aria-label="Heavy hits that pause the fight for a moment and shake the view"></video></li>
           <li><video data-auto src="media/05_pet_turn_views.mp4" poster="media/05_pet_turn_views.jpg" width="264" height="294" muted loop playsinline preload="none" aria-label="A pet turning on the spot through all its views"></video></li>
@@ -819,7 +777,7 @@ header,main,footer{position:relative;z-index:1}
         </div>
         <ul class="logs uz">
           <!-- EDIT on each send: the newest devlog's title, one line, and its link (the Buttondown archive until the post's own URL exists). -->
-          <li><a href="https://buttondown.com/playtipusgame/archive/" target="_blank" rel="noopener"><time>Newest</time><b>Devlog #2: The Fight Is Yours Now (and Every Pet Has an Ultimate)</b><span class="one">You pick the cards now, every species has its own Ultimate, and hits land harder.</span><i aria-hidden="true">→</i></a></li>
+          <li><span class="next"><time datetime="2026-12">Coming next</time><b>Devlog #2: Then and Now (Pets, Cards and Fights)</b></span></li>
           <li><a href="https://buttondown.com/playtipusgame/archive/" target="_blank" rel="noopener"><time datetime="2026-10-25">25 Oct 2026</time><b>Devlog #1: Card Battles, a Growing Farm, and a Very Scientific Egg</b><i aria-hidden="true">→</i></a></li>
         </ul>
       </div>
@@ -850,6 +808,7 @@ header,main,footer{position:relative;z-index:1}
           <button class="btn" type="submit">Join the Newsletter</button>
         </form>
         <p class="note" id="ph-note" role="status" aria-live="polite" data-status></p>
+        <p class="privacy">Your email is kept by Buttondown and used only to send Playtipus news. Every letter has an unsubscribe link. Questions: <a href="mailto:playtipusdev@playtipusgame.com">playtipusdev@playtipusgame.com</a></p>
         <p class="weird">A platypus has 52 chromosomes in 26 pairs, and 10 of them are sex chromosomes. Weird animal, weird game.</p>
       </div>
     </div>
@@ -860,6 +819,7 @@ header,main,footer{position:relative;z-index:1}
 <footer class="foot">
   <div class="wrap">
     <span>© 2026 <span translate="no">Playtipus</span></span>
+    <a href="mailto:playtipusdev@playtipusgame.com">playtipusdev@playtipusgame.com</a>
     <a href="#top">Back to the Top</a>
   </div>
 </footer>
