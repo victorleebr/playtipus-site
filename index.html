@@ -391,7 +391,6 @@ header,main,footer{position:relative;z-index:1}
 .frame.mid{max-width:640px;margin:40px auto 0}
 .privacy{margin:10px auto 0;max-width:52ch;font-size:.82rem;line-height:1.45;color:var(--muted)}
 .privacy a{color:inherit}
-.sum .back{display:inline-block;margin-left:6px;font:700 .62rem/1 var(--body);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:3px 5px;background:var(--ink);color:var(--gold);border:1px solid var(--gold);vertical-align:middle}
 .logs .next{display:grid;gap:2px;padding:16px 4px;color:var(--muted);border-bottom:var(--edge) solid var(--line)}
 .weird{margin:22px auto 0;max-width:46ch;font-weight:600}
 .foot{padding:28px 0 56px;font-size:.9rem;color:var(--muted)}
@@ -501,7 +500,7 @@ header,main,footer{position:relative;z-index:1}
           <ul class="sum">
             <!-- WEB6: 6 species ^ 6 parts = 46,656; 4 rarities ^ 6 parts = 4,096; x = 191,102,976. x 1,001 shades x 4 Harmony = 765,175,315,904. -->
             <li><span>Parts and rarities, exact</span><b>191,102,976</b><small>6 species for each of 6 parts (46,656), times 4 rarities for each part (4,096).</small></li>
-            <li><span>Shade, pale to deep <em class="back">Coming back</em></span><b>× 1,001</b><small>One gene per pet, from 0.000 to 1.000. Being rebuilt for the new pet art.</small></li>
+            <li><span>Shade, pale to deep</span><b>× 1,001</b><small>One gene per pet, from 0.000 to 1.000.</small></li>
             <li><span>Harmony</span><b>× 4</b><small>How far the borrowed parts take on the body’s colours, in 4 steps.</small></li>
             <li><span>All together, roughly</span><b>7.7 × 10<sup>11</sup></b><small>Rough, because two neighbouring shades are closer than your eye can tell.</small></li>
             <li><span>An exact twin</span><b>1 in 765 billion</b><small>If every mix were as likely as the next. Brothers and sisters come a lot closer.</small></li>
@@ -730,7 +729,35 @@ header,main,footer{position:relative;z-index:1}
       <!-- SWAP: Sep 2026 = devlog3/00_first_farm.png (redrawn from commit 1a8408306's farm scene, placeholder boxes);
            Oct 2026 = devlog1/06_new_farm_wip.gif; now = devlog3/11_full_map_today.png (main's Full Screen map by day, 2800 x 890,
            sky + backdrop; Run 154 re-take with the far-bank run track; the new Mine is not on main's map yet). Replace media/farm_today.jpg once the new Mine is in. -->
-      <!-- WEB6 2026-12-13: the Farm row is hidden until the new map style (its "Now" picture shows the run track). Restore from branch web5. -->
+      <div class="tn uz">
+        <h3>The Farm</h3>
+        <p class="lede muted">It started as coloured boxes. In October came the rough layout of a farm that grows as you play. Today it is the whole map, with a sky and hills behind it.</p>
+        <ul class="tn-pair">
+          <li><figure>
+            <figcaption class="when">Then (Sep 2026)</figcaption>
+            <div class="frame">
+              <img src="media/farm_sep.png" width="1280" height="720" loading="lazy" draggable="false"
+                   alt="The very first farm map: coloured boxes for the Platypus Hut, a pond, a track, an arena, five empty plots and locked land in the corners">
+            </div>
+          </figure></li>
+          <li><figure>
+            <figcaption class="when">Then (Oct 2026)</figcaption>
+            <div class="frame">
+              <video data-auto src="media/farm_oct.mp4" poster="media/farm_oct.jpg" width="916" height="506"
+                     muted loop playsinline preload="none" aria-label="The October farm, a rough layout: a hut, a little lab and a big old tree, with more areas to open"></video>
+            </div>
+          </figure></li>
+          <li class="wide"><figure>
+            <figcaption class="when now">Now (Dec 2026)</figcaption>
+            <div class="frame">
+              <a href="media/farm_today.jpg" target="_blank" rel="noopener" aria-label="Open today's whole farm map at full size">
+                <img src="media/farm_today.jpg" width="2800" height="890" loading="lazy" draggable="false"
+                     alt="Today's whole farm map by day, every area open, with the sky and the hills behind it and a running track along the river's far bank">
+              </a>
+            </div>
+          </figure></li>
+        </ul>
+      </div>
     </div>
   </section>
   <div class="twist" data-hx="0" data-r="3" aria-hidden="true"></div>
